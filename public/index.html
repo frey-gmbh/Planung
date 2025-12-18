@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planungstafel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <p class="eyebrow">Planungstafel</p>
+        <h1>Behalte Aufgaben im Blick.</h1>
+        <p class="lede">
+          Lege Aufgaben an, verschiebe sie per Drag & Drop und speichere den aktuellen Stand automatisch im Browser.
+        </p>
+        <div class="hero__meta">
+          <span class="pill pill--accent">Lokal gespeichert</span>
+          <span class="pill pill--muted">Backlog → In Arbeit → Review → Fertig</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="panel">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Neue Aufgabe</p>
+            <h2>Aufgaben hinzufügen oder bearbeiten</h2>
+          </div>
+          <div class="legend">
+            <span class="legend__item">
+              <span class="dot dot--low"></span>
+              <span>Niedrig</span>
+            </span>
+            <span class="legend__item">
+              <span class="dot dot--medium"></span>
+              <span>Mittel</span>
+            </span>
+            <span class="legend__item">
+              <span class="dot dot--high"></span>
+              <span>Hoch</span>
+            </span>
+          </div>
+        </div>
+        <form id="task-form" class="form">
+          <div class="form__row">
+            <label class="form__field">
+              <span class="form__label">Titel *</span>
+              <input required type="text" name="title" placeholder="z.B. Review vorbereiten" />
+            </label>
+            <label class="form__field">
+              <span class="form__label">Status</span>
+              <select name="status">
+                <option value="backlog">Backlog</option>
+                <option value="inProgress">In Arbeit</option>
+                <option value="review">Review</option>
+                <option value="done">Fertig</option>
+              </select>
+            </label>
+          </div>
+          <div class="form__row">
+            <label class="form__field">
+              <span class="form__label">Beschreibung</span>
+              <textarea name="description" placeholder="Optionale Details zur Aufgabe"></textarea>
+            </label>
+            <div class="form__field form__field--inline">
+              <label class="form__field">
+                <span class="form__label">Fälligkeit</span>
+                <input type="date" name="dueDate" />
+              </label>
+              <label class="form__field">
+                <span class="form__label">Priorität</span>
+                <select name="priority">
+                  <option value="medium">Mittel</option>
+                  <option value="high">Hoch</option>
+                  <option value="low">Niedrig</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="form__actions">
+            <button type="submit" class="btn btn--primary" id="submit-button">Aufgabe anlegen</button>
+            <button type="button" class="btn btn--ghost" id="cancel-edit" hidden>Abbrechen</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Board</p>
+            <h2>Aktueller Überblick</h2>
+          </div>
+          <p class="muted">Ziehe Karten mit der Maus zwischen die Spalten.</p>
+        </div>
+        <div class="board">
+          <section class="column">
+            <header class="column__header">
+              <div>
+                <p class="eyebrow">01</p>
+                <h3>Backlog</h3>
+              </div>
+              <span class="pill" data-count="backlog">0</span>
+            </header>
+            <div class="column__body dropzone" data-column="backlog"></div>
+          </section>
+          <section class="column">
+            <header class="column__header">
+              <div>
+                <p class="eyebrow">02</p>
+                <h3>In Arbeit</h3>
+              </div>
+              <span class="pill" data-count="inProgress">0</span>
+            </header>
+            <div class="column__body dropzone" data-column="inProgress"></div>
+          </section>
+          <section class="column">
+            <header class="column__header">
+              <div>
+                <p class="eyebrow">03</p>
+                <h3>Review</h3>
+              </div>
+              <span class="pill" data-count="review">0</span>
+            </header>
+            <div class="column__body dropzone" data-column="review"></div>
+          </section>
+          <section class="column">
+            <header class="column__header">
+              <div>
+                <p class="eyebrow">04</p>
+                <h3>Fertig</h3>
+              </div>
+              <span class="pill" data-count="done">0</span>
+            </header>
+            <div class="column__body dropzone" data-column="done"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <template id="task-template">
+      <article class="card" draggable="true">
+        <div class="card__header">
+          <div class="card__meta">
+            <span class="pill pill--muted card__id"></span>
+            <span class="pill card__priority"></span>
+          </div>
+          <div class="card__actions">
+            <button class="icon-button" data-action="edit" title="Bearbeiten">
+              ✎
+            </button>
+            <button class="icon-button" data-action="delete" title="Löschen">
+              ✕
+            </button>
+          </div>
+        </div>
+        <h4 class="card__title"></h4>
+        <p class="card__description"></p>
+        <div class="card__footer">
+          <span class="muted card__due"></span>
+          <span class="pill pill--ghost card__status"></span>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

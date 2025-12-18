@@ -1,0 +1,21 @@
+{
+  "name": "planung",
+  "version": "1.0.0",
+  "description": "Einfache Planungstafel als Web-App.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "kanban",
+    "planungstafel",
+    "board"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "engines": {
+    "node": ">=18"
+  }
+}
